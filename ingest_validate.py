@@ -11,6 +11,7 @@ DQ checks:
 
 Circuit breaker: < 88% shipment pass rate → sys.exit(1)
 """
+import os
 import json
 import sqlite3
 import sys
@@ -244,6 +245,7 @@ def main():
     clean_ships.loc[seq_mask, "dq_flag"] = clean_ships.loc[seq_mask, "dq_flag"] + "DQ_SCAN_SEQUENCE_VIOLATION;"
 
     # Save staging files
+    os.makedirs("data/staging", exist_ok=True)
     quarantined_ships.to_csv("data/staging/quarantined_shipments.csv", index=False)
     orphan_scans.to_csv("data/staging/orphan_scan_events.csv", index=False)
 

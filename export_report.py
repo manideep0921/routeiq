@@ -1,6 +1,7 @@
 """
 Generates output/delivery_ops_report.xlsx with 5 styled sheets.
 """
+import os
 import sqlite3
 import pandas as pd
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -54,6 +55,7 @@ def main():
     dq           = dq_summary()
 
     print("[export_report] Writing delivery_ops_report.xlsx...")
+    os.makedirs("output", exist_ok=True)
     with pd.ExcelWriter("output/delivery_ops_report.xlsx", engine="openpyxl") as writer:
         write_sheet(writer, route_sla,      "Route SLA Performance",  color="1D4ED8")
         write_sheet(writer, hub_dwell,      "Hub Dwell Time",         color="065F46")

@@ -5,6 +5,7 @@ hub bottlenecks, and agent performance tier.
 
 Run: python generate_data.py [--seed 42]
 """
+import os
 import argparse
 import random
 from datetime import datetime, timedelta
@@ -308,6 +309,7 @@ def main():
     agents = generate_agents(hubs, seed=args.seed)
     shipments, scans = generate_shipments_and_scans(hubs, routes, agents, n=30000, seed=args.seed)
 
+    os.makedirs("data/raw", exist_ok=True)
     hubs.to_csv("data/raw/hubs.csv", index=False)
     routes.to_csv("data/raw/routes.csv", index=False)
     agents.to_csv("data/raw/agents.csv", index=False)

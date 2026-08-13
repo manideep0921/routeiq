@@ -6,6 +6,7 @@ using weighted formulas. Outputs:
   output/sla_breach_watchlist.csv   — Q4 routes flagged for ops review
   output/agent_review_list.csv      — agents with high risk or failure streaks
 """
+import os
 import sqlite3
 import numpy as np
 import pandas as pd
@@ -116,6 +117,7 @@ def main():
     route_df = score_routes(route_df)
     agent_df = score_agents(agent_df)
 
+    os.makedirs("data/staging", exist_ok=True)
     route_df.to_csv("data/staging/route_scores.csv", index=False)
     agent_df.to_csv("data/staging/agent_scores.csv", index=False)
 
@@ -127,6 +129,7 @@ def main():
                       "total_shipments", "breach_count", "breach_rate",
                       "rto_rate", "risk_score", "risk_label", "breach_quartile"]
     breach_watchlist = route_df[route_df["breach_quartile"] == 4].sort_values("risk_score", ascending=False)
+    os.makedirs("output", exist_ok=True)
     breach_watchlist[watchlist_cols].to_csv("output/sla_breach_watchlist.csv", index=False)
 
     # Load failure streaks to merge with agent scores

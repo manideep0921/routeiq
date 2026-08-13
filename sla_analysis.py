@@ -2,6 +2,7 @@
 Computes SLA breach rates, hub dwell times, monthly trends, and
 consecutive agent failure streaks. Writes results to data/staging/.
 """
+import os
 import sqlite3
 import pandas as pd
 
@@ -210,6 +211,7 @@ def main():
 
     conn.close()
 
+    os.makedirs("data/staging", exist_ok=True)
     route_sla.to_csv("data/staging/route_sla.csv", index=False)
     hub_dwell.to_csv("data/staging/hub_dwell.csv", index=False)
     monthly.to_csv("data/staging/monthly_trend.csv", index=False)
